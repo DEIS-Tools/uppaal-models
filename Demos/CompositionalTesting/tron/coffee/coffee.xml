@@ -1,0 +1,142 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE nta PUBLIC '-//Uppaal Team//DTD Flat System 1.6//EN' 'http://www.it.uu.se/research/group/darts/uppaal/flat-1_6.dtd'>
+<nta>
+	<declaration>// Coffee machine online test specification (Fig. 10 of the tutorial).
+
+// Observable actions: coin is an input to the machine, cof and tea are outputs.
+broadcast chan coin, cof, tea;
+
+clock u; // requirement clock (time since coin / last drink)
+clock z; // environment clock (time since last coin)
+
+// Edge coverage annotations of the requirement model.
+int[0,1] e[7];
+</declaration>
+	<template>
+		<name x="5" y="5">CoffeeMachine</name>
+		<location id="id7" x="34" y="0">
+			<name x="51" y="-25">P</name>
+			<label kind="invariant" x="51" y="-8">u&lt;=7</label>
+		</location>
+		<location id="id8" x="-136" y="144">
+			<name x="-110" y="135">B</name>
+			<label kind="invariant" x="-110" y="152">u&lt;=6</label>
+		</location>
+		<location id="id9" x="-136" y="0">
+			<name x="-146" y="-34">I</name>
+		</location>
+		<init ref="id9"/>
+		<transition id="id10">
+			<source ref="id9"/>
+			<target ref="id7"/>
+			<label kind="guard" x="-68" y="-17">u&gt;=2</label>
+			<label kind="assignment" x="-68" y="0">e[1]=1</label>
+		</transition>
+		<transition id="id11">
+			<source ref="id9"/>
+			<target ref="id8"/>
+			<label kind="synchronisation" x="-195" y="51">coin?</label>
+			<label kind="assignment" x="-195" y="68">u=0,
+e[0]=1</label>
+			<nail x="-204" y="34"/>
+			<nail x="-204" y="110"/>
+		</transition>
+		<transition id="id12">
+			<source ref="id7"/>
+			<target ref="id9"/>
+			<label kind="synchronisation" x="-102" y="-59">tea!</label>
+			<label kind="assignment" x="-102" y="-42">u=0, e[2]=1</label>
+			<nail x="0" y="-42"/>
+			<nail x="-102" y="-42"/>
+		</transition>
+		<transition id="id13">
+			<source ref="id7"/>
+			<target ref="id7"/>
+			<label kind="synchronisation" x="17" y="34">coin?</label>
+			<label kind="assignment" x="17" y="51">e[3]=1</label>
+			<nail x="17" y="34"/>
+			<nail x="51" y="34"/>
+		</transition>
+		<transition id="id14">
+			<source ref="id8"/>
+			<target ref="id9"/>
+			<label kind="guard" x="-60" y="34">u&gt;=4</label>
+			<label kind="synchronisation" x="-60" y="51">cof!</label>
+			<label kind="assignment" x="-60" y="68">u=0,
+e[4]=1</label>
+			<nail x="-68" y="110"/>
+			<nail x="-68" y="34"/>
+		</transition>
+		<transition id="id15">
+			<source ref="id8"/>
+			<target ref="id9"/>
+			<label kind="synchronisation" x="-128" y="51">tea!</label>
+			<label kind="assignment" x="-127" y="68">u=0,
+e[5]=1</label>
+		</transition>
+		<transition id="id16">
+			<source ref="id8"/>
+			<target ref="id8"/>
+			<label kind="synchronisation" x="-153" y="178">coin?</label>
+			<label kind="assignment" x="-153" y="195">e[6]=1</label>
+			<nail x="-153" y="178"/>
+			<nail x="-119" y="178"/>
+		</transition>
+	</template>
+	<template>
+		<name>CoffeeEnv</name>
+		<location id="id17" x="0" y="0">
+		</location>
+		<init ref="id17"/>
+		<transition id="id18">
+			<source ref="id17"/>
+			<target ref="id17"/>
+			<label kind="synchronisation" x="8" y="34">tea?</label>
+			<nail x="8" y="34"/>
+			<nail x="34" y="17"/>
+		</transition>
+		<transition id="id19">
+			<source ref="id17"/>
+			<target ref="id17"/>
+			<label kind="synchronisation" x="-42" y="34">cof?</label>
+			<nail x="-34" y="17"/>
+			<nail x="-8" y="34"/>
+		</transition>
+		<transition id="id20">
+			<source ref="id17"/>
+			<target ref="id17"/>
+			<label kind="guard" x="-17" y="-85">z&gt;=1</label>
+			<label kind="synchronisation" x="-17" y="-68">coin!</label>
+			<label kind="assignment" x="-17" y="-51">z=0</label>
+			<nail x="17" y="-34"/>
+			<nail x="-17" y="-34"/>
+		</transition>
+	</template>
+	<system>// Requirement model (Fig. 10a) in the environment assumption (Fig. 10b).
+Spec = CoffeeMachine();
+Env  = CoffeeEnv();
+system Spec, Env;
+</system>
+	<queries>
+		<query>
+			<formula>A[] not deadlock</formula>
+			<comment>The closed specification never deadlocks.</comment>
+		</query>
+		<query>
+			<formula>A[] (Spec.B imply u&lt;=6) and (Spec.P imply u&lt;=7)</formula>
+			<comment>Drinks are delivered within the invariant bounds.</comment>
+		</query>
+		<query>
+			<formula>E&lt;&gt; e[0]==1 and e[1]==1 and e[2]==1 and e[3]==1 and e[4]==1 and e[5]==1 and e[6]==1</formula>
+			<comment>Full edge coverage of the requirement model is achievable.</comment>
+		</query>
+		<query>
+			<formula>E&lt;&gt; e[3]==1</formula>
+			<comment>A coin can arrive after committing to tea.</comment>
+		</query>
+		<query>
+			<formula>E&lt;&gt; e[6]==1</formula>
+			<comment>A second coin can arrive while brewing.</comment>
+		</query>
+	</queries>
+</nta>
