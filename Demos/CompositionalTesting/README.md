@@ -7,7 +7,7 @@ online-testing experiments (UPPAAL TRON) and the refinement checks (UPPAAL
 ECDAR) of the tutorial *Compositional Testing and Verification with UPPAAL TRON
 and UPPAAL ECDAR*.  The SMC examples will be added later.
 
-All commands below are run from this `examples/` directory.
+All commands below are run from this directory.
 
 ## UPPAAL TRON experiments
 
