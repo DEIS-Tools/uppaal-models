@@ -1,0 +1,212 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE nta PUBLIC '-//Uppaal Team//DTD Flat System 1.1//EN' 'http://www.it.uu.se/research/group/darts/uppaal/flat-1_1.dtd'>
+<nta>
+	<declaration>// Two-button example of the tutorial (Example 7).
+broadcast chan good, bad, button1, button2;</declaration>
+	<template>
+		<name x="5" y="5">ButtonSpec</name>
+		<declaration>// Place local declarations here.
+</declaration>
+		<location id="ButtonSpec_univ" x="-300" y="-300">
+			<name x="-310" y="-330">Universal</name>
+		</location>
+		<location id="ButtonSpec_inc" x="-300" y="-200">
+			<name x="-310" y="-230">Inconsistent</name>
+			<urgent />
+		</location>
+		<location id="id0" x="136" y="0">
+			<name x="161" y="-8">s2</name>
+		</location>
+		<location id="id1" x="0" y="0">
+			<name x="-42" y="-8">s1</name>
+		</location>
+		<init ref="id1" />
+		<transition controllable="false">
+			<source ref="id0" />
+			<target ref="id0" />
+			<label kind="synchronisation" x="144" y="34">bad!</label>
+			<nail x="153" y="34" />
+			<nail x="170" y="17" />
+		</transition>
+		<transition controllable="false">
+			<source ref="id0" />
+			<target ref="id0" />
+			<label kind="synchronisation" x="93" y="34">good!</label>
+			<nail x="102" y="17" />
+			<nail x="119" y="34" />
+		</transition>
+		<transition>
+			<source ref="id0" />
+			<target ref="id0" />
+			<label kind="synchronisation" x="144" y="-51">button2?</label>
+			<nail x="170" y="-17" />
+			<nail x="153" y="-34" />
+		</transition>
+		<transition>
+			<source ref="id0" />
+			<target ref="id0" />
+			<label kind="synchronisation" x="68" y="-51">button1?</label>
+			<nail x="119" y="-34" />
+			<nail x="102" y="-17" />
+		</transition>
+		<transition>
+			<source ref="id1" />
+			<target ref="id0" />
+			<label kind="synchronisation" x="25" y="-17">button2?</label>
+		</transition>
+		<transition controllable="false">
+			<source ref="id1" />
+			<target ref="id1" />
+			<label kind="synchronisation" x="-42" y="34">good!</label>
+			<nail x="-34" y="17" />
+			<nail x="-17" y="34" />
+		</transition>
+		<transition>
+			<source ref="id1" />
+			<target ref="id1" />
+			<label kind="synchronisation" x="-42" y="-51">button1?</label>
+			<nail x="-17" y="-34" />
+			<nail x="-34" y="-17" />
+		</transition>
+		<transition controllable="false">
+			<source ref="ButtonSpec_univ" />
+			<target ref="ButtonSpec_univ" />
+			<label kind="synchronisation">bad!</label>
+		</transition>
+		<transition controllable="false">
+			<source ref="ButtonSpec_univ" />
+			<target ref="ButtonSpec_univ" />
+			<label kind="synchronisation">good!</label>
+		</transition>
+		<transition>
+			<source ref="ButtonSpec_univ" />
+			<target ref="ButtonSpec_univ" />
+			<label kind="synchronisation">button1?</label>
+		</transition>
+		<transition>
+			<source ref="ButtonSpec_univ" />
+			<target ref="ButtonSpec_univ" />
+			<label kind="synchronisation">button2?</label>
+		</transition>
+	</template>
+	<template>
+		<name>ButtonA</name>
+		<location id="ButtonA_univ" x="-300" y="-300">
+			<name x="-310" y="-330">Universal</name>
+		</location>
+		<location id="ButtonA_inc" x="-300" y="-200">
+			<name x="-310" y="-230">Inconsistent</name>
+			<urgent />
+		</location>
+		<location id="id9" x="0" y="0">
+		</location>
+		<init ref="id9" />
+		<transition>
+			<source ref="id9" />
+			<target ref="id9" />
+			<label kind="synchronisation" x="8" y="34">bad?</label>
+			<nail x="17" y="34" />
+			<nail x="34" y="17" />
+		</transition>
+		<transition>
+			<source ref="id9" />
+			<target ref="id9" />
+			<label kind="synchronisation" x="-42" y="34">good?</label>
+			<nail x="-34" y="17" />
+			<nail x="-17" y="34" />
+		</transition>
+		<transition controllable="false">
+			<source ref="id9" />
+			<target ref="id9" />
+			<label kind="synchronisation" x="-68" y="-51">button1!</label>
+			<nail x="-17" y="-34" />
+			<nail x="-34" y="-17" />
+		</transition>
+		<transition controllable="false">
+			<source ref="ButtonA_univ" />
+			<target ref="ButtonA_univ" />
+			<label kind="synchronisation">button1!</label>
+		</transition>
+		<transition controllable="false">
+			<source ref="ButtonA_univ" />
+			<target ref="ButtonA_univ" />
+			<label kind="synchronisation">button2!</label>
+		</transition>
+		<transition>
+			<source ref="ButtonA_univ" />
+			<target ref="ButtonA_univ" />
+			<label kind="synchronisation">bad?</label>
+		</transition>
+		<transition>
+			<source ref="ButtonA_univ" />
+			<target ref="ButtonA_univ" />
+			<label kind="synchronisation">good?</label>
+		</transition>
+	</template>
+	<template>
+		<name>ButtonG</name>
+		<location id="ButtonG_univ" x="-300" y="-300">
+			<name x="-310" y="-330">Universal</name>
+		</location>
+		<location id="ButtonG_inc" x="-300" y="-200">
+			<name x="-310" y="-230">Inconsistent</name>
+			<urgent />
+		</location>
+		<location id="id13" x="0" y="0">
+		</location>
+		<init ref="id13" />
+		<transition>
+			<source ref="id13" />
+			<target ref="id13" />
+			<label kind="synchronisation" x="8" y="-51">button2?</label>
+			<nail x="34" y="-17" />
+			<nail x="17" y="-34" />
+		</transition>
+		<transition controllable="false">
+			<source ref="id13" />
+			<target ref="id13" />
+			<label kind="synchronisation" x="-42" y="34">good!</label>
+			<nail x="-34" y="17" />
+			<nail x="-17" y="34" />
+		</transition>
+		<transition>
+			<source ref="id13" />
+			<target ref="id13" />
+			<label kind="synchronisation" x="-68" y="-51">button1?</label>
+			<nail x="-17" y="-34" />
+			<nail x="-34" y="-17" />
+		</transition>
+		<transition controllable="false">
+			<source ref="ButtonG_univ" />
+			<target ref="ButtonG_univ" />
+			<label kind="synchronisation">bad!</label>
+		</transition>
+		<transition controllable="false">
+			<source ref="ButtonG_univ" />
+			<target ref="ButtonG_univ" />
+			<label kind="synchronisation">good!</label>
+		</transition>
+		<transition>
+			<source ref="ButtonG_univ" />
+			<target ref="ButtonG_univ" />
+			<label kind="synchronisation">button1?</label>
+		</transition>
+		<transition>
+			<source ref="ButtonG_univ" />
+			<target ref="ButtonG_univ" />
+			<label kind="synchronisation">button2?</label>
+		</transition>
+	</template>
+	<system>// Specification, assumption (environment polarity) and guarantee.
+// The weakening G &gt;&gt; A of Eq. (17) is written as its definition (A || G) \ A;
+// a process may occur only once in a query, hence two copies of the assumption.
+A1 = ButtonA();
+A2 = ButtonA();
+system ButtonSpec, A1, A2, ButtonG;
+
+IO ButtonSpec { bad!, good!, button1?, button2? }
+IO A1 { button1!, button2!, bad?, good? }
+IO A2 { button1!, button2!, bad?, good? }
+IO ButtonG { bad!, good!, button1?, button2? }
+</system>
+</nta>

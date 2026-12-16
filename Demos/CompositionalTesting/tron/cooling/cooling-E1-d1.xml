@@ -1,0 +1,384 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE nta PUBLIC '-//Uppaal Team//DTD Flat System 1.6//EN' 'http://www.it.uu.se/research/group/darts/uppaal/flat-1_6.dtd'>
+<nta>
+	<declaration>// Cooling controller test specification (Examples 1, 3 and 4 of the tutorial).
+// Inputs (temperature readings) and outputs (cooling device commands):
+broadcast chan Low, Med, High;
+broadcast chan On, Off;</declaration>
+	<template>
+		<name x="5" y="5">Cooling</name>
+		<parameter>const int r</parameter>
+		<declaration>clock x;</declaration>
+		<location id="id0" x="-136" y="-102">
+			<name x="-187" y="-119">dn</name>
+			<label kind="invariant" x="-204" y="-102">x&lt;=r</label>
+		</location>
+		<location id="id1" x="0" y="-204">
+			<name x="-8" y="-195">on</name>
+		</location>
+		<location id="id2" x="136" y="-102">
+			<name x="170" y="-119">up</name>
+			<label kind="invariant" x="170" y="-102">x&lt;=r</label>
+		</location>
+		<location id="id3" x="0" y="0">
+			<name x="-8" y="-34">off</name>
+		</location>
+		<init ref="id3"/>
+		<transition id="id4">
+			<source ref="id1"/>
+			<target ref="id1"/>
+			<label kind="synchronisation" x="-59" y="-246">Med?</label>
+			<nail x="-8" y="-238"/>
+			<nail x="-34" y="-221"/>
+		</transition>
+		<transition id="id5">
+			<source ref="id1"/>
+			<target ref="id1"/>
+			<label kind="synchronisation" x="25" y="-246">High?</label>
+			<nail x="34" y="-221"/>
+			<nail x="8" y="-238"/>
+		</transition>
+		<transition id="id6">
+			<source ref="id0"/>
+			<target ref="id0"/>
+			<label kind="synchronisation" x="-178" y="-68">Med?</label>
+			<nail x="-170" y="-85"/>
+			<nail x="-153" y="-68"/>
+		</transition>
+		<transition id="id7">
+			<source ref="id0"/>
+			<target ref="id0"/>
+			<label kind="synchronisation" x="-178" y="-153">Low?</label>
+			<nail x="-153" y="-136"/>
+			<nail x="-170" y="-119"/>
+		</transition>
+		<transition id="id8">
+			<source ref="id2"/>
+			<target ref="id0"/>
+			<label kind="synchronisation" x="-51" y="-136">Low?</label>
+			<label kind="assignment" x="-51" y="-119">x=0</label>
+			<nail x="68" y="-119"/>
+			<nail x="-68" y="-119"/>
+		</transition>
+		<transition id="id9">
+			<source ref="id0"/>
+			<target ref="id2"/>
+			<label kind="synchronisation" x="0" y="-102">High?</label>
+			<label kind="assignment" x="0" y="-85">x=0</label>
+			<nail x="-68" y="-85"/>
+			<nail x="68" y="-85"/>
+		</transition>
+		<transition id="id10">
+			<source ref="id1"/>
+			<target ref="id0"/>
+			<label kind="synchronisation" x="-118" y="-221">Med?</label>
+			<label kind="assignment" x="-118" y="-204">x=0</label>
+			<nail x="-136" y="-204"/>
+		</transition>
+		<transition id="id11">
+			<source ref="id0"/>
+			<target ref="id3"/>
+			<label kind="synchronisation" x="-118" y="-68">Off!</label>
+			<label kind="assignment" x="-118" y="-51">x=0</label>
+		</transition>
+		<transition id="id12">
+			<source ref="id1"/>
+			<target ref="id0"/>
+			<label kind="synchronisation" x="-118" y="-170">Low?</label>
+			<label kind="assignment" x="-118" y="-153">x=0</label>
+		</transition>
+		<transition id="id13">
+			<source ref="id2"/>
+			<target ref="id2"/>
+			<label kind="synchronisation" x="170" y="-145">High?</label>
+			<nail x="170" y="-119"/>
+			<nail x="153" y="-136"/>
+		</transition>
+		<transition id="id14">
+			<source ref="id2"/>
+			<target ref="id2"/>
+			<label kind="synchronisation" x="170" y="-76">Med?</label>
+			<nail x="153" y="-68"/>
+			<nail x="170" y="-85"/>
+		</transition>
+		<transition id="id15">
+			<source ref="id3"/>
+			<target ref="id2"/>
+			<label kind="synchronisation" x="85" y="-17">Med?</label>
+			<label kind="assignment" x="85" y="0">x=0</label>
+			<nail x="136" y="0"/>
+		</transition>
+		<transition id="id16">
+			<source ref="id2"/>
+			<target ref="id1"/>
+			<label kind="synchronisation" x="68" y="-195">On!</label>
+			<label kind="assignment" x="68" y="-178">x=0</label>
+		</transition>
+		<transition id="id17">
+			<source ref="id3"/>
+			<target ref="id2"/>
+			<label kind="synchronisation" x="85" y="-59">High?</label>
+			<label kind="assignment" x="85" y="-42">x=0</label>
+		</transition>
+		<transition id="id18">
+			<source ref="id3"/>
+			<target ref="id3"/>
+			<label kind="synchronisation" x="-68" y="17">Med?</label>
+			<nail x="-34" y="17"/>
+			<nail x="-8" y="34"/>
+		</transition>
+		<transition id="id19">
+			<source ref="id3"/>
+			<target ref="id3"/>
+			<label kind="synchronisation" x="34" y="17">Low?</label>
+			<nail x="8" y="34"/>
+			<nail x="34" y="17"/>
+		</transition>
+	</template>
+	<template>
+		<name>Least</name>
+		<location id="id40" x="0" y="0">
+		</location>
+		<init ref="id40"/>
+		<transition id="id41">
+			<source ref="id40"/>
+			<target ref="id40"/>
+			<label kind="synchronisation" x="-34" y="-51">On?</label>
+			<nail x="-8" y="-34"/>
+			<nail x="-34" y="-17"/>
+		</transition>
+		<transition id="id42">
+			<source ref="id40"/>
+			<target ref="id40"/>
+			<label kind="synchronisation" x="8" y="-51">Off?</label>
+			<nail x="34" y="-17"/>
+			<nail x="8" y="-34"/>
+		</transition>
+	</template>
+	<template>
+		<name>Most</name>
+		<location id="id43" x="0" y="0">
+		</location>
+		<init ref="id43"/>
+		<transition id="id44">
+			<source ref="id43"/>
+			<target ref="id43"/>
+			<label kind="synchronisation" x="-68" y="8">Low!</label>
+			<nail x="-34" y="0"/>
+			<nail x="-25" y="25"/>
+		</transition>
+		<transition id="id45">
+			<source ref="id43"/>
+			<target ref="id43"/>
+			<label kind="synchronisation" x="-17" y="34">Med!</label>
+			<nail x="-17" y="34"/>
+			<nail x="17" y="34"/>
+		</transition>
+		<transition id="id46">
+			<source ref="id43"/>
+			<target ref="id43"/>
+			<label kind="synchronisation" x="34" y="8">High!</label>
+			<nail x="25" y="25"/>
+			<nail x="34" y="0"/>
+		</transition>
+		<transition id="id47">
+			<source ref="id43"/>
+			<target ref="id43"/>
+			<label kind="synchronisation" x="-34" y="-51">On?</label>
+			<nail x="-8" y="-34"/>
+			<nail x="-34" y="-17"/>
+		</transition>
+		<transition id="id48">
+			<source ref="id43"/>
+			<target ref="id43"/>
+			<label kind="synchronisation" x="8" y="-51">Off?</label>
+			<nail x="34" y="-17"/>
+			<nail x="8" y="-34"/>
+		</transition>
+	</template>
+	<template>
+		<name>Medium</name>
+		<parameter>const int d</parameter>
+		<declaration>clock y;</declaration>
+		<location id="id49" x="0" y="0">
+			<name x="17" y="-8">L</name>
+		</location>
+		<location id="id50" x="0" y="102">
+			<name x="-34" y="68">M</name>
+		</location>
+		<location id="id51" x="0" y="204">
+			<name x="25" y="187">H</name>
+		</location>
+		<init ref="id49"/>
+		<transition id="id52">
+			<source ref="id50"/>
+			<target ref="id50"/>
+			<label kind="synchronisation" x="-68" y="93">On?</label>
+			<nail x="-34" y="85"/>
+			<nail x="-34" y="119"/>
+		</transition>
+		<transition id="id53">
+			<source ref="id50"/>
+			<target ref="id50"/>
+			<label kind="synchronisation" x="42" y="93">Off?</label>
+			<nail x="34" y="119"/>
+			<nail x="34" y="85"/>
+		</transition>
+		<transition id="id54">
+			<source ref="id50"/>
+			<target ref="id49"/>
+			<label kind="guard" x="25" y="17">y&gt;=d</label>
+			<label kind="synchronisation" x="25" y="34">Low!</label>
+			<label kind="assignment" x="25" y="51">y=0</label>
+			<nail x="17" y="68"/>
+			<nail x="17" y="34"/>
+		</transition>
+		<transition id="id55">
+			<source ref="id49"/>
+			<target ref="id50"/>
+			<label kind="guard" x="-59" y="17">y&gt;=d</label>
+			<label kind="synchronisation" x="-59" y="34">Med!</label>
+			<label kind="assignment" x="-51" y="51">y=0</label>
+			<nail x="-17" y="34"/>
+			<nail x="-17" y="68"/>
+		</transition>
+		<transition id="id56">
+			<source ref="id49"/>
+			<target ref="id49"/>
+			<label kind="synchronisation" x="-34" y="-51">On?</label>
+			<nail x="-8" y="-34"/>
+			<nail x="-34" y="-17"/>
+		</transition>
+		<transition id="id57">
+			<source ref="id49"/>
+			<target ref="id49"/>
+			<label kind="synchronisation" x="8" y="-51">Off?</label>
+			<nail x="34" y="-17"/>
+			<nail x="8" y="-34"/>
+		</transition>
+		<transition id="id58">
+			<source ref="id51"/>
+			<target ref="id50"/>
+			<label kind="guard" x="25" y="127">y&gt;=d</label>
+			<label kind="synchronisation" x="25" y="144">Med!</label>
+			<label kind="assignment" x="25" y="161">y=0</label>
+			<nail x="17" y="170"/>
+			<nail x="17" y="136"/>
+		</transition>
+		<transition id="id59">
+			<source ref="id50"/>
+			<target ref="id51"/>
+			<label kind="guard" x="-59" y="127">y&gt;=d</label>
+			<label kind="synchronisation" x="-68" y="144">High!</label>
+			<label kind="assignment" x="-51" y="161">y=0</label>
+			<nail x="-17" y="136"/>
+			<nail x="-17" y="170"/>
+		</transition>
+		<transition id="id60">
+			<source ref="id51"/>
+			<target ref="id51"/>
+			<label kind="synchronisation" x="-34" y="238">On?</label>
+			<nail x="-34" y="221"/>
+			<nail x="-8" y="238"/>
+		</transition>
+		<transition id="id61">
+			<source ref="id51"/>
+			<target ref="id51"/>
+			<label kind="synchronisation" x="0" y="238">Off?</label>
+			<nail x="8" y="238"/>
+			<nail x="34" y="221"/>
+		</transition>
+	</template>
+	<template>
+		<name>Medium2</name>
+		<parameter>const int d</parameter>
+		<declaration>clock y;</declaration>
+		<location id="id81" x="0" y="0">
+			<name x="-8" y="-34">L0</name>
+		</location>
+		<location id="id82" x="0" y="102">
+			<name x="-25" y="76">M0</name>
+		</location>
+		<location id="id83" x="0" y="204">
+			<name x="-8" y="221">H0</name>
+		</location>
+		<location id="id84" x="102" y="0">
+			<name x="93" y="-34">L1</name>
+		</location>
+		<location id="id85" x="102" y="102">
+			<name x="110" y="76">M1</name>
+		</location>
+		<location id="id86" x="102" y="204">
+			<name x="93" y="221">H1</name>
+		</location>
+		<init ref="id81"/>
+		<transition id="id87">
+			<source ref="id82"/>
+			<target ref="id85"/>
+			<label kind="synchronisation" x="34" y="85">On?</label>
+		</transition>
+		<transition id="id88">
+			<source ref="id85"/>
+			<target ref="id82"/>
+			<label kind="synchronisation" x="34" y="68">Off?</label>
+			<nail x="68" y="85"/>
+			<nail x="34" y="85"/>
+		</transition>
+		<transition id="id89">
+			<source ref="id85"/>
+			<target ref="id84"/>
+			<label kind="guard" x="110" y="17">y&gt;=d</label>
+			<label kind="synchronisation" x="110" y="34">Low!</label>
+			<label kind="assignment" x="110" y="51">y=0</label>
+		</transition>
+		<transition id="id90">
+			<source ref="id81"/>
+			<target ref="id82"/>
+			<label kind="guard" x="8" y="17">y&gt;=d</label>
+			<label kind="synchronisation" x="8" y="34">Med!</label>
+			<label kind="assignment" x="8" y="51">y=0</label>
+		</transition>
+		<transition id="id91">
+			<source ref="id84"/>
+			<target ref="id81"/>
+			<label kind="synchronisation" x="34" y="-34">Off?</label>
+			<nail x="68" y="-17"/>
+			<nail x="34" y="-17"/>
+		</transition>
+		<transition id="id92">
+			<source ref="id81"/>
+			<target ref="id84"/>
+			<label kind="synchronisation" x="34" y="-17">On?</label>
+		</transition>
+		<transition id="id93">
+			<source ref="id86"/>
+			<target ref="id85"/>
+			<label kind="guard" x="110" y="119">y&gt;=d</label>
+			<label kind="synchronisation" x="110" y="136">Med!</label>
+			<label kind="assignment" x="110" y="153">y=0</label>
+		</transition>
+		<transition id="id94">
+			<source ref="id82"/>
+			<target ref="id83"/>
+			<label kind="guard" x="8" y="119">y&gt;=d</label>
+			<label kind="synchronisation" x="8" y="136">High!</label>
+			<label kind="assignment" x="8" y="153">y=0</label>
+		</transition>
+		<transition id="id95">
+			<source ref="id83"/>
+			<target ref="id86"/>
+			<label kind="synchronisation" x="34" y="187">On?</label>
+		</transition>
+		<transition id="id96">
+			<source ref="id86"/>
+			<target ref="id83"/>
+			<label kind="synchronisation" x="34" y="170">Off?</label>
+			<nail x="68" y="187"/>
+			<nail x="34" y="187"/>
+		</transition>
+	</template>
+	<system>// Specification C^6 (Fig. 4a) under environment E_1^d with d=1: 3d &lt; r, so the faulty C^r' is detectable (Example 4).
+spec = Cooling(6);
+env = Medium(1);
+system spec, env;</system>
+</nta>
