@@ -1,0 +1,488 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE nta PUBLIC '-//Uppaal Team//DTD Flat System 1.6//EN' 'http://www.it.uu.se/research/group/darts/uppaal/flat-1_6.dtd'>
+<nta>
+	<declaration>// Small University with the complement monitor of Spec (Sect. 5.4, Fig. 15).
+broadcast chan grant, patent;
+broadcast chan cof, tea, pub, coin;</declaration>
+	<template>
+		<name x="5" y="5">Machine</name>
+		<declaration>clock y;</declaration>
+		<location id="id0" x="-136" y="136">
+			<name x="-110" y="127">B</name>
+			<label kind="invariant" x="-110" y="144">y&lt;=6</label>
+		</location>
+		<location id="id1" x="-136" y="0">
+			<name x="-119" y="-17">I</name>
+			<label kind="exponentialrate">1</label>
+		</location>
+		<init ref="id1" />
+		<transition id="id2">
+			<source ref="id1" />
+			<target ref="id0" />
+			<label kind="synchronisation" x="-186" y="51">coin?</label>
+			<label kind="assignment" x="-186" y="68">y=0</label>
+			<nail x="-195" y="34" />
+			<nail x="-195" y="102" />
+		</transition>
+		<transition id="id3">
+			<source ref="id1" />
+			<target ref="id1" />
+			<label kind="guard" x="-154" y="-85">y&gt;=2</label>
+			<label kind="synchronisation" x="-153" y="-68">tea!</label>
+			<label kind="assignment" x="-153" y="-51">y=0</label>
+			<nail x="-119" y="-34" />
+			<nail x="-153" y="-34" />
+		</transition>
+		<transition id="id4">
+			<source ref="id0" />
+			<target ref="id1" />
+			<label kind="guard" x="-67" y="34">y&gt;=4</label>
+			<label kind="synchronisation" x="-67" y="51">cof!</label>
+			<label kind="assignment" x="-67" y="68">y=0</label>
+			<nail x="-76" y="102" />
+			<nail x="-76" y="34" />
+		</transition>
+		<transition id="id5">
+			<source ref="id0" />
+			<target ref="id1" />
+			<label kind="synchronisation" x="-127" y="51">tea!</label>
+			<label kind="assignment" x="-127" y="68">y=0</label>
+		</transition>
+		<transition id="id6">
+			<source ref="id0" />
+			<target ref="id0" />
+			<label kind="synchronisation" x="-153" y="170">coin?</label>
+			<nail x="-153" y="170" />
+			<nail x="-119" y="170" />
+		</transition>
+	</template>
+	<template>
+		<name>Researcher</name>
+		<declaration>clock x;</declaration>
+		<location id="id19" x="0" y="102">
+			<name x="8" y="68">Stuck</name>
+			<label kind="exponentialrate">1:6</label>
+		</location>
+		<location id="id20" x="-136" y="0">
+			<name x="-144" y="-42">Coffee</name>
+			<label kind="invariant" x="-146" y="17">x&lt;=4</label>
+		</location>
+		<location id="id21" x="136" y="0">
+			<name x="110" y="-42">Tea</name>
+			<label kind="invariant" x="110" y="17">x&lt;=8</label>
+		</location>
+		<location id="id22" x="0" y="0">
+			<name x="-17" y="-42">Idle</name>
+		</location>
+		<init ref="id22" />
+		<transition id="id23">
+			<source ref="id19" />
+			<target ref="id19" />
+			<label kind="synchronisation" x="42" y="93">pub!</label>
+			<nail x="34" y="119" />
+			<nail x="34" y="85" />
+		</transition>
+		<transition id="id24">
+			<source ref="id19" />
+			<target ref="id19" />
+			<label kind="synchronisation" x="-17" y="136">tea?</label>
+			<nail x="-17" y="136" />
+			<nail x="17" y="136" />
+		</transition>
+		<transition id="id25">
+			<source ref="id19" />
+			<target ref="id19" />
+			<label kind="synchronisation" x="-76" y="93">cof?</label>
+			<nail x="-34" y="85" />
+			<nail x="-34" y="119" />
+		</transition>
+		<transition id="id26">
+			<source ref="id22" />
+			<target ref="id19" />
+			<label kind="guard" x="-42" y="34">x&gt;15</label>
+			<label kind="synchronisation" x="-42" y="51">tea?</label>
+		</transition>
+		<transition id="id27">
+			<source ref="id20" />
+			<target ref="id20" />
+			<label kind="synchronisation" x="-178" y="34">tea?</label>
+			<nail x="-170" y="17" />
+			<nail x="-153" y="34" />
+		</transition>
+		<transition id="id28">
+			<source ref="id20" />
+			<target ref="id20" />
+			<label kind="synchronisation" x="-178" y="-51">cof?</label>
+			<nail x="-153" y="-34" />
+			<nail x="-170" y="-17" />
+		</transition>
+		<transition id="id29">
+			<source ref="id20" />
+			<target ref="id22" />
+			<label kind="guard" x="-93" y="-8">x&gt;=2</label>
+			<label kind="synchronisation" x="-93" y="9">pub!</label>
+			<label kind="assignment" x="-93" y="26">x=0</label>
+			<nail x="-102" y="25" />
+			<nail x="-34" y="25" />
+		</transition>
+		<transition id="id30">
+			<source ref="id22" />
+			<target ref="id20" />
+			<label kind="synchronisation" x="-68" y="-42">cof?</label>
+			<label kind="assignment" x="-68" y="-25">x=0</label>
+			<nail x="-34" y="-25" />
+			<nail x="-102" y="-25" />
+		</transition>
+		<transition id="id31">
+			<source ref="id21" />
+			<target ref="id21" />
+			<label kind="synchronisation" x="144" y="-51">cof?</label>
+			<nail x="170" y="-17" />
+			<nail x="153" y="-34" />
+		</transition>
+		<transition id="id32">
+			<source ref="id21" />
+			<target ref="id21" />
+			<label kind="synchronisation" x="144" y="34">tea?</label>
+			<nail x="153" y="34" />
+			<nail x="170" y="17" />
+		</transition>
+		<transition id="id33">
+			<source ref="id22" />
+			<target ref="id21" />
+			<label kind="guard" x="42" y="-59">x&lt;=15</label>
+			<label kind="synchronisation" x="42" y="-42">tea?</label>
+			<label kind="assignment" x="42" y="-25">x=0</label>
+			<nail x="34" y="-25" />
+			<nail x="102" y="-25" />
+		</transition>
+		<transition id="id34">
+			<source ref="id21" />
+			<target ref="id22" />
+			<label kind="guard" x="59" y="-8">x&gt;=4</label>
+			<label kind="synchronisation" x="59" y="9">pub!</label>
+			<label kind="assignment" x="59" y="26">x=0</label>
+			<nail x="102" y="25" />
+			<nail x="34" y="25" />
+		</transition>
+	</template>
+	<template>
+		<name>Administration</name>
+		<declaration>clock v, w;</declaration>
+		<location id="AC" x="0" y="0">
+			<name x="-10" y="-30">AC</name>
+		</location>
+		<location id="AD" x="0" y="200">
+			<name x="-10" y="170">AD</name>
+			<label kind="invariant" x="-10" y="215">w&lt;=2</label>
+		</location>
+		<location id="BC" x="200" y="0">
+			<name x="190" y="-30">BC</name>
+			<label kind="invariant" x="190" y="15">v&lt;=2</label>
+		</location>
+		<location id="BD" x="200" y="200">
+			<name x="190" y="170">BD</name>
+			<label kind="invariant" x="190" y="215">v&lt;=2 &amp;&amp; w&lt;=2</label>
+		</location>
+		<init ref="AC" />
+		<transition>
+			<source ref="AC" />
+			<target ref="BC" />
+			<label kind="synchronisation">grant?</label>
+			<label kind="assignment">v=0</label>
+		</transition>
+		<transition>
+			<source ref="BC" />
+			<target ref="BC" />
+			<label kind="synchronisation">grant?</label>
+		</transition>
+		<transition>
+			<source ref="AD" />
+			<target ref="BD" />
+			<label kind="synchronisation">grant?</label>
+			<label kind="assignment">v=0</label>
+		</transition>
+		<transition>
+			<source ref="BD" />
+			<target ref="BD" />
+			<label kind="synchronisation">grant?</label>
+		</transition>
+		<transition>
+			<source ref="AC" />
+			<target ref="AD" />
+			<label kind="synchronisation">pub?</label>
+			<label kind="assignment">w=0</label>
+		</transition>
+		<transition>
+			<source ref="AD" />
+			<target ref="AD" />
+			<label kind="synchronisation">pub?</label>
+		</transition>
+		<transition>
+			<source ref="BC" />
+			<target ref="BD" />
+			<label kind="synchronisation">pub?</label>
+			<label kind="assignment">w=0</label>
+		</transition>
+		<transition>
+			<source ref="BD" />
+			<target ref="BD" />
+			<label kind="synchronisation">pub?</label>
+		</transition>
+		<transition>
+			<source ref="BC" />
+			<target ref="AC" />
+			<label kind="synchronisation">coin!</label>
+		</transition>
+		<transition>
+			<source ref="BD" />
+			<target ref="AD" />
+			<label kind="synchronisation">coin!</label>
+		</transition>
+		<transition>
+			<source ref="AD" />
+			<target ref="AC" />
+			<label kind="synchronisation">patent!</label>
+		</transition>
+		<transition>
+			<source ref="BD" />
+			<target ref="BC" />
+			<label kind="synchronisation">patent!</label>
+		</transition>
+	</template>
+	<template>
+		<name>Grantee</name>
+		<location id="id70" x="0" y="0">
+			<label kind="exponentialrate" x="17" y="-8">1:10</label>
+		</location>
+		<init ref="id70" />
+		<transition id="id71">
+			<source ref="id70" />
+			<target ref="id70" />
+			<label kind="synchronisation" x="-25" y="34">patent?</label>
+			<nail x="-17" y="34" />
+			<nail x="17" y="34" />
+		</transition>
+		<transition id="id72">
+			<source ref="id70" />
+			<target ref="id70" />
+			<label kind="synchronisation" x="-25" y="-59">grant!</label>
+			<nail x="17" y="-34" />
+			<nail x="-17" y="-34" />
+		</transition>
+	</template>
+	<template>
+		<name x="5" y="5">SpecComp</name>
+		<declaration>clock u;</declaration>
+		<location id="id53" x="136" y="102">
+			<name x="153" y="85">ERR2</name>
+		</location>
+		<location id="id54" x="0" y="102">
+			<name x="17" y="85">ERR1</name>
+		</location>
+		<location id="id55" x="-102" y="0">
+			<name x="-102" y="-34">U</name>
+		</location>
+		<location id="id56" x="136" y="0">
+			<name x="136" y="-34">L</name>
+			<label kind="exponentialrate" x="93" y="25">1000</label>
+		</location>
+		<location id="id57" x="0" y="0">
+			<name x="0" y="-34">I</name>
+		</location>
+		<init ref="id57" />
+		<transition id="id58">
+			<source ref="id53" />
+			<target ref="id53" />
+			<label kind="synchronisation" x="144" y="136">patent?</label>
+			<nail x="170" y="119" />
+			<nail x="153" y="136" />
+		</transition>
+		<transition id="id59">
+			<source ref="id53" />
+			<target ref="id53" />
+			<label kind="synchronisation" x="85" y="136">grant?</label>
+			<nail x="119" y="136" />
+			<nail x="102" y="119" />
+		</transition>
+		<transition id="id60">
+			<source ref="id56" />
+			<target ref="id53" />
+			<label kind="guard" x="144" y="34">u&gt;20</label>
+		</transition>
+		<transition id="id61">
+			<source ref="id54" />
+			<target ref="id54" />
+			<label kind="synchronisation" x="8" y="136">patent?</label>
+			<nail x="34" y="119" />
+			<nail x="17" y="136" />
+		</transition>
+		<transition id="id62">
+			<source ref="id54" />
+			<target ref="id54" />
+			<label kind="synchronisation" x="-51" y="136">grant?</label>
+			<nail x="-17" y="136" />
+			<nail x="-34" y="119" />
+		</transition>
+		<transition id="id63">
+			<source ref="id57" />
+			<target ref="id54" />
+			<label kind="synchronisation" x="8" y="51">patent?</label>
+		</transition>
+		<transition id="id64">
+			<source ref="id55" />
+			<target ref="id55" />
+			<label kind="synchronisation" x="-187" y="-34">grant?</label>
+			<nail x="-136" y="-17" />
+			<nail x="-119" y="-34" />
+		</transition>
+		<transition id="id65">
+			<source ref="id55" />
+			<target ref="id55" />
+			<label kind="synchronisation" x="-195" y="17">patent?</label>
+			<nail x="-119" y="34" />
+			<nail x="-136" y="17" />
+		</transition>
+		<transition id="id66">
+			<source ref="id57" />
+			<target ref="id55" />
+			<label kind="guard" x="-76" y="-17">u&gt;2</label>
+			<label kind="synchronisation" x="-76" y="0">grant?</label>
+		</transition>
+		<transition id="id67">
+			<source ref="id56" />
+			<target ref="id56" />
+			<label kind="synchronisation" x="178" y="-17">grant?</label>
+			<nail x="170" y="-17" />
+			<nail x="170" y="17" />
+		</transition>
+		<transition id="id68">
+			<source ref="id57" />
+			<target ref="id56" />
+			<label kind="guard" x="42" y="-51">u&lt;=2</label>
+			<label kind="synchronisation" x="42" y="-34">grant?</label>
+			<label kind="assignment" x="42" y="-17">u=0</label>
+			<nail x="34" y="-17" />
+			<nail x="102" y="-17" />
+		</transition>
+		<transition id="id69">
+			<source ref="id56" />
+			<target ref="id57" />
+			<label kind="synchronisation" x="42" y="0">patent?</label>
+			<label kind="assignment" x="42" y="17">u=0</label>
+			<nail x="102" y="17" />
+			<nail x="34" y="17" />
+		</transition>
+	</template>
+	<template>
+		<name x="5" y="5">SpecFixedComp</name>
+		<declaration>clock u;</declaration>
+		<location id="id53" x="136" y="102">
+			<name x="153" y="85">ERR2</name>
+		</location>
+		<location id="id54" x="0" y="102">
+			<name x="17" y="85">ERR1</name>
+		</location>
+		<location id="id55" x="-102" y="0">
+			<name x="-102" y="-34">U</name>
+		</location>
+		<location id="id56" x="136" y="0">
+			<name x="136" y="-34">L</name>
+			<label kind="exponentialrate" x="93" y="25">1000</label>
+		</location>
+		<location id="id57" x="0" y="0">
+			<name x="0" y="-34">I</name>
+		</location>
+		<init ref="id57" />
+		<transition id="id58">
+			<source ref="id53" />
+			<target ref="id53" />
+			<label kind="synchronisation" x="144" y="136">patent?</label>
+			<nail x="170" y="119" />
+			<nail x="153" y="136" />
+		</transition>
+		<transition id="id59">
+			<source ref="id53" />
+			<target ref="id53" />
+			<label kind="synchronisation" x="85" y="136">grant?</label>
+			<nail x="119" y="136" />
+			<nail x="102" y="119" />
+		</transition>
+		<transition id="id60">
+			<source ref="id56" />
+			<target ref="id53" />
+			<label kind="guard" x="144" y="34">u&gt;20</label>
+		</transition>
+		<transition id="id61">
+			<source ref="id54" />
+			<target ref="id54" />
+			<label kind="synchronisation" x="8" y="136">patent?</label>
+			<nail x="34" y="119" />
+			<nail x="17" y="136" />
+		</transition>
+		<transition id="id62">
+			<source ref="id54" />
+			<target ref="id54" />
+			<label kind="synchronisation" x="-51" y="136">grant?</label>
+			<nail x="-17" y="136" />
+			<nail x="-34" y="119" />
+		</transition>
+		<transition id="id63">
+			<source ref="id57" />
+			<target ref="id57" />
+			<label kind="synchronisation" x="8" y="51">patent?</label>
+		</transition>
+		<transition id="id64">
+			<source ref="id55" />
+			<target ref="id55" />
+			<label kind="synchronisation" x="-187" y="-34">grant?</label>
+			<nail x="-136" y="-17" />
+			<nail x="-119" y="-34" />
+		</transition>
+		<transition id="id65">
+			<source ref="id55" />
+			<target ref="id55" />
+			<label kind="synchronisation" x="-195" y="17">patent?</label>
+			<nail x="-119" y="34" />
+			<nail x="-136" y="17" />
+		</transition>
+		<transition id="id66">
+			<source ref="id57" />
+			<target ref="id55" />
+			<label kind="guard" x="-76" y="-17">u&gt;2</label>
+			<label kind="synchronisation" x="-76" y="0">grant?</label>
+		</transition>
+		<transition id="id67">
+			<source ref="id56" />
+			<target ref="id56" />
+			<label kind="synchronisation" x="178" y="-17">grant?</label>
+			<nail x="170" y="-17" />
+			<nail x="170" y="17" />
+		</transition>
+		<transition id="id68">
+			<source ref="id57" />
+			<target ref="id56" />
+			<label kind="guard" x="42" y="-51">u&lt;=2</label>
+			<label kind="synchronisation" x="42" y="-34">grant?</label>
+			<label kind="assignment" x="42" y="-17">u=0</label>
+			<nail x="34" y="-17" />
+			<nail x="102" y="-17" />
+		</transition>
+		<transition id="id69">
+			<source ref="id56" />
+			<target ref="id57" />
+			<label kind="synchronisation" x="42" y="0">patent?</label>
+			<label kind="assignment" x="42" y="17">u=0</label>
+			<nail x="102" y="17" />
+			<nail x="34" y="17" />
+		</transition>
+	</template>
+	<system>// Exponential rates: Grantee 1:10 (Fig. 15b) and SpecComp.L 1000 (Fig. 15a), as in the
+// figures; Machine.I 1 and Researcher.Stuck 1:6, which are arbitrary (Sect. 5.4, footnote).
+// The Administration is the product (conjunction) of HalfAdm1 and HalfAdm2 (Fig. 14b, c);
+// the conjunction operator of UPPAAL ECDAR is not available in UPPAAL SMC.
+// SpecComp is Fig. 15a.
+// SpecFixedComp is the complement of SpecFixed: patent is allowed in I.
+system Machine, Researcher, Administration, Grantee, SpecComp, SpecFixedComp;
+</system>
+</nta>
